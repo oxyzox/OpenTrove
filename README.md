@@ -104,8 +104,8 @@ Rotate admin passwords, sign out other devices, verify custom domain DNS records
 ### Local Development
 
 ```bash
-git clone https://github.com/fwkalyan/opentrove.git
-cd opentrove
+git clone https://github.com/oxyzox/OpenTrove.git
+cd OpenTrove
 npm install
 npm run dev
 ```

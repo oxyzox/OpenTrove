@@ -5,6 +5,14 @@
   "type": "module",
   "description": "Self-hosted, open-source PostgreSQL management studio.",
   "license": "MIT",
+  "homepage": "https://github.com/oxyzox/OpenTrove#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oxyzox/OpenTrove.git"
+  },
+  "bugs": {
+    "url": "https://github.com/oxyzox/OpenTrove/issues"
+  },
   "keywords": [
     "postgresql",
     "postgres",
