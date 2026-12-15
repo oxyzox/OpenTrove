@@ -1,0 +1,19 @@
+# Dependencies & builds
+node_modules/
+dist/
+
+# Local runtime state & secrets (NEVER commit)
+data/
+*.db
+*.db-shm
+*.db-wal
+.master-key
+.env
+.env.*
+!.env.example
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

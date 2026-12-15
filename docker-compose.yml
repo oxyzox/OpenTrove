@@ -1,0 +1,20 @@
+services:
+  opentrove:
+    build: .
+    image: opentrove:latest
+    container_name: opentrove
+    restart: unless-stopped
+    ports:
+      - "${PORT:-4000}:4000"
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      OPENTROVE_DATA_DIR: /data
+      # Optional: set a 64-char hex key; otherwise auto-generated into /data/.master-key
+      OPENTROVE_MASTER_KEY: ${OPENTROVE_MASTER_KEY:-}
+      OPENTROVE_SECURE_COOKIES: ${OPENTROVE_SECURE_COOKIES:-false}
+    volumes:
+      - opentrove_data:/data
+
+volumes:
+  opentrove_data:

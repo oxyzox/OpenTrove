@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    .ot-stroke { stroke: #171717; }
+    .ot-fill { fill: #171717; }
+    .ot-bg { fill: #fafafa; }
+    @media (prefers-color-scheme: dark) {
+      .ot-stroke { stroke: #ededed; }
+      .ot-fill { fill: #ededed; }
+      .ot-bg { fill: #0a0a0a; }
+    }
+  </style>
+  <rect width="32" height="32" rx="7" class="ot-bg" />
+  <!-- OpenTrove geometric hexagonal vault mark -->
+  <path
+    d="M16 4.5L26 10.25V21.75L16 27.5L6 21.75V10.25L16 4.5Z"
+    class="ot-stroke"
+    stroke-width="2.1"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M6.5 10.6L16 16L25.5 10.6"
+    class="ot-stroke"
+    stroke-width="1.9"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M16 16V27"
+    class="ot-stroke"
+    stroke-width="1.9"
+    stroke-linecap="round"
+  />
+  <!-- Inner open trove diamond core -->
+  <path d="M16 9.2L19.2 11.1L16 13L12.8 11.1L16 9.2Z" class="ot-fill" />
+</svg>

@@ -1,0 +1,16 @@
+node_modules
+dist
+data
+images
+.git
+.gitignore
+.env
+.env.*
+*.db
+*.db-shm
+*.db-wal
+.master-key
+*.log
+.DS_Store
+README.md
+CONTRIBUTING.md

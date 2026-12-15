@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+@theme {
+  /* Semantic tokens wired to CSS custom properties for light + flipped dark monochrome */
+  --color-canvas: var(--surface-canvas);
+  --color-card: var(--surface-card);
+  --color-subtle: var(--surface-subtle);
+  --color-inverted: var(--surface-inverted);
+  --color-inverted-fg: var(--text-inverted);
+
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-subtle: var(--text-subtle);
+  --color-brand-mark: var(--brand-mark);
+
+  --color-hairline: var(--border-hairline);
+  --color-hairline-strong: var(--border-strong);
+
+  --color-terminal-green: var(--terminal-green);
+  --color-terminal-green-bg: var(--terminal-green-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+
+  /* Typography */
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Named Radii — sharp Vercel geometry (6px cards/buttons, 9999px pills) */
+  --radius-nav: 2px;
+  --radius-card: 6px;
+  --radius-btn: 6px;
+  --radius-pill: 9999px;
+}
+
+:root,
+:root[data-theme="light"] {
+  /* Vercel — Style Reference Light Tokens */
+  --color-paper-white: #fafafa;
+  --color-pure-white: #ffffff;
+  --color-hairline-raw: #ebebeb;
+  --color-ash: #c9c9c9;
+  --color-smoke: #a8a8a8;
+  --color-graphite: #8f8f8f;
+  --color-slate: #7d7d7d;
+  --color-stone: #666666;
+  --color-charcoal: #4d4d4d;
+  --color-obsidian: #171717;
+  --color-carbon: #000000;
+
+  --surface-canvas: #fafafa;
+  --surface-card: #ffffff;
+  --surface-subtle: #f2f2f2;
+  --surface-inverted: #171717;
+  --text-inverted: #ffffff;
+
+  --text-primary: #171717;
+  --text-secondary: #4d4d4d;
+  --text-muted: #666666;
+  --text-subtle: #8f8f8f;
+  --brand-mark: #000000;
+
+  --border-hairline: #ebebeb;
+  --border-strong: #d4d4d4;
+  --ring-card: rgba(0, 0, 0, 0.08);
+  --ring-outer: #fafafa;
+
+  --terminal-green: #297a3a;
+  --terminal-green-bg: rgba(41, 122, 58, 0.08);
+  --danger: #b91c1c;
+  --danger-bg: rgba(185, 28, 28, 0.08);
+
+  --scrollbar-thumb: rgba(23, 23, 23, 0.22);
+  --scrollbar-track: transparent;
+
+  /* Layout reference tokens */
+  --page-max-width: 1280px;
+  --card-padding: 16px;
+  --element-gap: 12px;
+
+  color-scheme: light;
+  accent-color: #171717;
+}
+
+:root[data-theme="dark"] {
+  /* Flipped Monochrome Dark Tokens — exact same rules, inverted value ladder */
+  --surface-canvas: #0a0a0a;
+  --surface-card: #111111;
+  --surface-subtle: #1a1a1a;
+  --surface-inverted: #ededed;
+  --text-inverted: #0a0a0a;
+
+  --text-primary: #ededed;
+  --text-secondary: #a1a1a1;
+  --text-muted: #888888;
+  --text-subtle: #666666;
+  --brand-mark: #ffffff;
+
+  --border-hairline: #242424;
+  --border-strong: #363636;
+  --ring-card: rgba(255, 255, 255, 0.1);
+  --ring-outer: #0a0a0a;
+
+  --terminal-green: #3fb950;
+  --terminal-green-bg: rgba(63, 185, 80, 0.12);
+  --danger: #f87171;
+  --danger-bg: rgba(248, 113, 113, 0.12);
+
+  --scrollbar-thumb: rgba(237, 237, 237, 0.22);
+  --scrollbar-track: transparent;
+
+  color-scheme: dark;
+  accent-color: #ededed;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-color: var(--border-hairline);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-primary);
+    background-color: var(--surface-canvas);
+    font-feature-settings: "calt" 0, "rlig", "ss11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    scrollbar-width: thin;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    color: var(--text-primary);
+    font-weight: 450;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  input, textarea, select {
+    font: inherit;
+    color: inherit;
+  }
+
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+  }
+
+  ::selection {
+    background-color: var(--surface-inverted);
+    color: var(--text-inverted);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--text-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Fallback scrollbar styling for older WebKit engines */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    border-radius: 9999px;
+  }
+}
+
+@layer utilities {
+  /* Signature Vercel double-ring hairline card border — zero drop-shadow */
+  .card-ring {
+    box-shadow:
+      0 0 0 1px var(--ring-card),
+      0 0 0 2px var(--ring-outer);
+  }
+
+  /* Ghost button / input hairline ring */
+  .ghost-ring {
+    box-shadow: 0 0 0 1px var(--border-hairline);
+  }
+
+  .ghost-ring-strong {
+    box-shadow: 0 0 0 1px var(--border-strong);
+  }
+
+  /* Monospace uppercase eyebrow stamp */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.071em;
+    text-transform: uppercase;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
